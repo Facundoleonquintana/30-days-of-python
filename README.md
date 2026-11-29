@@ -7,7 +7,8 @@ Diario de aprendizaje de Python. Cada carpeta guarda un día del reto **30 days 
 - `day_1/day_2/variables.py` — práctica de variables
 - `day_1/day_3/hola.py` — primer saludo en Python
 - `day_1/day_3/operators.py` — práctica de operadores
-- `day_1/day_4/hola.py` — **día 4 completado el 2026-11-27 y ampliado el 2026-11-29** ✅ (más ejercicios de strings y listas)
+- `day_1/day_4/hola.py` — **día 4 completado el 2026-11-27** ✅ (strings)
+- `day_5/lists.py` — **día 5 completado el 2026-11-29** ✅ (listas: `it_companies`, edades y países)
 
 También hay dos archivos de notas personales:
 `ideas de proyectos.txt` y `practicas y dudas sobre ejercicios.txt`.
