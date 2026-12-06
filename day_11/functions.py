@@ -83,3 +83,14 @@ food_stuff = ['Potato', 'Tomato', 'Mango', 'Milk'];
 print(add_item(food_stuff, 'Meat'))     # ['Potato', 'Tomato', 'Mango', 'Milk','Meat'];
 numbers = [2, 3, 7, 9];
 print(add_item(numbers, 5))      # [2, 3, 7, 9, 5]
+
+#Declare a function named remove_item. It takes a list and an item parameters. It returns a list with the item removed from it.
+def romve_item(lst, item):
+    if item in lst:
+        lst.remove(item)
+    return lst
+
+food_stuff = ['Potato', 'Tomato', 'Mango', 'Milk','Meat'];
+print(romve_item(food_stuff, 'Mango'))     # ['Potato', 'Tomato', 'Milk','Meat'];
+numbers = [2, 3, 7, 9, 5];             
+print(romve_item(numbers, 3))      # [2, 7, 9, 5]
