@@ -94,3 +94,11 @@ food_stuff = ['Potato', 'Tomato', 'Mango', 'Milk','Meat'];
 print(romve_item(food_stuff, 'Mango'))     # ['Potato', 'Tomato', 'Milk','Meat'];
 numbers = [2, 3, 7, 9, 5];             
 print(romve_item(numbers, 3))      # [2, 7, 9, 5]
+
+#Declare a function named sum_of_numbers. It takes a number parameter and it adds all the numbers in that range.
+def sum_of_numbers(n):
+    total = 0
+    for i in range(n + 1):
+        total += i
+    return total    
+print(sum_of_numbers(5))
