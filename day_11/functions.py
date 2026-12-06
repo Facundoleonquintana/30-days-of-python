@@ -102,3 +102,21 @@ def sum_of_numbers(n):
         total += i
     return total    
 print(sum_of_numbers(5))
+
+#Declare a function named sum_of_odds. It takes a number parameter and it adds all the odd numbers in that range.
+def sum_of_odds(p):
+    total = 0
+    for i in range(p+1):
+        if i % 2 != 0:
+            total = total + i
+    return total
+print(sum_of_odds(5))
+
+#Declare a function named sum_of_evens. It takes a number parameter and it adds all the even numbers in that - range.
+def sum_of_evens(p):
+    total = 0
+    for i in range (p+1):
+        if i % 2 == 0:
+            total = total + i
+    return total
+print(sum_of_evens(5))
