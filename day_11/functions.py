@@ -106,11 +106,11 @@ print(sum_of_numbers(5))
 #Declare a function named sum_of_odds. It takes a number parameter and it adds all the odd numbers in that range.
 def sum_of_odds(p):
     total = 0
-    for i in range(p+1):
+    for i in range(p + 1):
         if i % 2 != 0:
-            total = total + i
-    return total
-print(sum_of_odds(5))
+            total += i
+    return total    
+
 
 #Declare a function named sum_of_evens. It takes a number parameter and it adds all the even numbers in that - range.
 def sum_of_evens(p):
@@ -120,3 +120,95 @@ def sum_of_evens(p):
             total = total + i
     return total
 print(sum_of_evens(5))
+
+
+#Declare a function named evens_and_odds . It takes a positive integer as parameter and it counts number of evens and odds in the number.
+def evens_and_odds(num):
+    if num < 0 :
+        return "error: Please enter a positive number"
+    evens = 0   
+    odds = 0
+    for i in range (num + 1):
+        if i % 2 == 0:
+            evens = evens + 1
+        elif i % 2 != 0:
+            odds = odds + 1
+    return evens, odds
+print(evens_and_odds(100)) 
+
+#Call your function factorial, it takes a whole number as a parameter and it return a factorial of the number
+def factorial(n):
+    if n < 0:
+        return "Error: Factorial is not defined for negative numbers"
+    elif n == 0 or n == 1:
+        return 1
+    else:
+        result = 1
+        for i in range(2, n + 1):
+            result *= i
+        return result
+print(factorial(5))
+
+#Call your function is_empty, it takes a parameter and it checks if it is empty or not
+def is_empty(param):
+    if param:
+        return False
+    else:
+        return True
+print(is_empty([]))  
+print(is_empty([1, 2, 3]))      
+
+#Write different functions which take lists. They should calculate_mean, calculate_median, calculate_mode, calculate_range, calculate_variance, calculate_std (standard deviation).
+def calculate_mean(lst):
+    if not lst:
+        return "Error: List is empty"
+    return sum(lst) / len(lst)
+
+def calculate_median(lst):
+    if not lst:
+        return "Error: List is empty"
+    sorted_lst = sorted(lst)
+    n = len(sorted_lst)
+    mid = n // 2
+    if n % 2 == 0:
+        return (sorted_lst[mid - 1] + sorted_lst[mid]) / 2
+    else:
+        return sorted_lst[mid]      
+
+def calculate_mode(lst):
+    if not lst:
+        return "Error: List is empty"
+    frequency = {}
+    for item in lst:
+        frequency[item] = frequency.get(item, 0) + 1
+    max_freq = max(frequency.values())
+    modes = [key for key, value in frequency.items() if value == max_freq]
+    if len(modes) == len(frequency):
+        return "No mode"
+    return modes        
+def calculate_range(lst):
+    if not lst:
+        return "Error: List is empty"
+    return max(lst) - min(lst)
+      
+def calculate_variance(lst):
+    if not lst:
+        return "Error: List is empty"
+    mean = calculate_mean(lst)
+    variance = sum((x - mean) ** 2 for x in lst) / len(lst)
+    return variance    
+    
+def calculate_std(lst):
+    if not lst:
+        return "Error: List is empty"
+    variance = calculate_variance(lst)
+    std_dev = variance ** 0.5
+    return std_dev  
+
+#Write a function called greet which takes a default argument, name. If no argument is supplied it should print "Hello, Guest!", otherwise it should greet the person by name.
+def greet(name="Guest"):
+    return f"Hello, {name}!"
+
+print(greet())  # Output: Hello, Guest!
+print(greet("Alice"))    # Output: Hello, Alice!
+
