@@ -212,3 +212,12 @@ def greet(name="Guest"):
 print(greet())  # Output: Hello, Guest!
 print(greet("Alice"))    # Output: Hello, Alice!
 
+#Create a function called show_args to take an arbitrary number of named arguments and print their names and values.
+def show_args(**kwargs):
+    for key, value in kwargs.items():
+        print(f"{key}: {value}")
+
+show_args(name="Alice", age=30, city="New York")
+# Received: name: Alice, age: 30, city: New York
+show_args(name="Bob", pet="Fluffy, the bunny")
+# Received: name: Bob, pet: Fluffy, the bunny
