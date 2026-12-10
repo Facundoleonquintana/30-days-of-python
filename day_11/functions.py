@@ -231,4 +231,21 @@ def is_prime(num):
             return False
     return True 
 print(is_prime(4))
-print(is_prime(7))
+print(is_prime(7))  
+
+#Write a functions which checks if all items are unique in the list.
+def are_items_unique(lst):
+    return len(lst) == len(set(lst))
+print(are_items_unique([1, 2, 3, 4, 5, 2])) 
+
+#Write a function which checks if all the items of the list are of the same data type.
+def are_same_data_type(list):
+    if not list:
+        return True  # An empty list can be considered as having the same data type
+    first_type = type(list[0])
+    for item in list:
+        if type(item) != first_type:
+            return False
+    return True 
+print(are_same_data_type([1, 2, 3, 4]))
+print(are_same_data_type(['a', 'b', 'c']))
