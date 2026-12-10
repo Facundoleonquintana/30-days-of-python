@@ -221,3 +221,14 @@ show_args(name="Alice", age=30, city="New York")
 # Received: name: Alice, age: 30, city: New York
 show_args(name="Bob", pet="Fluffy, the bunny")
 # Received: name: Bob, pet: Fluffy, the bunny
+
+#Write a function called is_prime, which checks if a number is prime.
+def is_prime(num):
+    if num <= 1:
+        return False
+    for i in range(2, int(num ** 0.5) + 1):
+        if num % i == 0:
+            return False
+    return True 
+print(is_prime(4))
+print(is_prime(7))
