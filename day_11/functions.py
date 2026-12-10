@@ -1,4 +1,7 @@
 #Declare a function add_two_numbers. It takes two parameters and it returns a sum.
+from day_10 import countries_data
+
+
 def add_two_numbers (a, b):
     return a + b
 
@@ -241,7 +244,7 @@ print(are_items_unique([1, 2, 3, 4, 5, 2]))
 #Write a function which checks if all the items of the list are of the same data type.
 def are_same_data_type(list):
     if not list:
-        return True  # An empty list can be considered as having the same data type
+        return True  
     first_type = type(list[0])
     for item in list:
         if type(item) != first_type:
@@ -249,3 +252,9 @@ def are_same_data_type(list):
     return True 
 print(are_same_data_type([1, 2, 3, 4]))
 print(are_same_data_type(['a', 'b', 'c']))
+
+#Write a function which check if provided variable is a valid python variable
+
+#Go to the data folder and access the countries-data.py file.
+#Create a function called the most_spoken_languages in the world. It should return 10 or 20 most spoken languages in the world in descending order
+#Create a function called the most_populated_countries. It should return 10 or 20 most populated countries in descending order.
