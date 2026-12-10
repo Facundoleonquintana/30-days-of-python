@@ -1,5 +1,10 @@
+import sys
+from pathlib import Path
 
+# Permite importar "data" aunque ejecutes este archivo desde day_10
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+import data.countries_data as countries_data
 #Exercises: Level 1
 #Iterate 0 to 10 using for loop, do the same using while loop.
 for i in range (11):
@@ -290,7 +295,7 @@ print(invertida)
 #Find the ten most spoken languages from the data
 #Find the 10 most populated countries in the world
 
-import countries_data
+
 
 paises = countries_data.countries_data
 idiomas_vistos = []
@@ -305,7 +310,7 @@ print("Total de idiomas:", len(idiomas_vistos))
 
 #Find the ten most spoken languages from the data
 
-import countries_data
+# countries_data ya está importado al inicio del archivo
 
 paises = countries_data.countries_data
 conteo_idiomas = {}
@@ -325,7 +330,7 @@ for idioma, cantidad in ordenados[:10]:
 
 #Find the 10 most populated countries in the world
 
-import countries_data
+# countries_data ya está importado al inicio del archivo
 
 paises = countries_data.countries_data
 

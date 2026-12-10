@@ -1,6 +1,4 @@
 #Declare a function add_two_numbers. It takes two parameters and it returns a sum.
-from day_10 import countries_data
-
 
 def add_two_numbers (a, b):
     return a + b
@@ -254,6 +252,14 @@ print(are_same_data_type([1, 2, 3, 4]))
 print(are_same_data_type(['a', 'b', 'c']))
 
 #Write a function which check if provided variable is a valid python variable
+def is_valid_variable(var):
+    import keyword
+    if not var.isidentifier() or keyword.iskeyword(var):
+        return False
+    return True
+print(is_valid_variable("my_var"))
+
+
 
 #Go to the data folder and access the countries-data.py file.
 #Create a function called the most_spoken_languages in the world. It should return 10 or 20 most spoken languages in the world in descending order
