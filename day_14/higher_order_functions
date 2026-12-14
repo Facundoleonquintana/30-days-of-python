@@ -1,0 +1,38 @@
+
+countries = ['Estonia', 'Finland', 'Sweden', 'Denmark', 'Norway', 'Iceland']
+names = ['Asabeneh', 'Lidiya', 'Ermias', 'Abraham']
+numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+
+#Explain the difference between map, filter, and reduce.
+"""All three apply a function to an iterable,
+ but map transforms every item, filter keeps only the items that match a condition,
+   and reduce combines all items into a single final result."""
+
+#Explain the difference between higher order function, closure and decorator
+"""A higher-order function accepts or returns a function,
+ a closure is a returned inner function that remembers variables from its outer scope,
+   and a decorator is a higher-order function (usually a closure)
+ that wraps another function to add behavior."""
+
+#Define a call function before map, filter or reduce, see examples.
+
+def format_country_code(country):
+    return country[:3].upper()
+country_codes = list(map(format_country_code, countries))
+print(country_codes)
+
+def has_long_names(name):
+    return len(name) >= 7
+long_names = list(filter(has_long_names,names))
+print(long_names)
+
+from functools import reduce
+
+def total_sum(total, num):
+    return total + num
+total2 = reduce(total_sum, numbers)
+print(total2)
+
+
+
