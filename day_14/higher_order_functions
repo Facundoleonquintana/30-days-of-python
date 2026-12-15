@@ -65,3 +65,9 @@ def names_uppercase(nombres):
     return nombres.upper()
 nombres_uppercase = list(map(names_uppercase, names))
 print(nombres_uppercase)
+
+#Use filter to filter out countries containing 'land'.
+def tiene_land(country):
+    return "land" in country
+countries_with_land = list(filter(tiene_land, countries))
+print(countries_with_land)
