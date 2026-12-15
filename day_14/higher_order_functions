@@ -34,5 +34,34 @@ def total_sum(total, num):
 total2 = reduce(total_sum, numbers)
 print(total2)
 
+#Use for loop to print each country in the countries list.
+for country in countries:
+    print(country)
 
+#Use for to print each name in the names list.
+for name in names:
+    print(name)
 
+#Use for to print each number in the numbers list
+for number in numbers:
+    print(number)
+
+#Use map to create a new list by changing each country to uppercase in the countries list
+
+def countries_uppercase(paises_mayuscula):
+    return paises_mayuscula.upper()
+country_uppercase = list(map(countries_uppercase, countries))
+print(country_uppercase)
+
+#Use map to create a new list by changing each number to its square in the numbers list
+
+def numero_cuadrado(numero):
+    return numero ** 2
+numeros_cuadrados_todos = list(map(numero_cuadrado, numbers))
+print(numeros_cuadrados_todos)
+
+#Use map to change each name to uppercase in the names list
+def names_uppercase(nombres):
+    return nombres.upper()
+nombres_uppercase = list(map(names_uppercase, names))
+print(nombres_uppercase)
