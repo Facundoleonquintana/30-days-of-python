@@ -71,3 +71,69 @@ def tiene_land(country):
     return "land" in country
 countries_with_land = list(filter(tiene_land, countries))
 print(countries_with_land)
+
+#Use filter to filter out countries having exactly six characters.
+def seis_caracteres(paises):
+    if len(paises) == 6:
+        return True
+    return False
+paises_con_6caracteres = list(filter(seis_caracteres, countries))
+print(paises_con_6caracteres)
+
+# Use filter to filter out countries containing six letters and more in the country list.
+def six_letters_only(country):
+    only_letters = "".join(char for char in country if char.isalpha())
+    return len(only_letters) >= 6
+
+six_letters_countries = list(filter(six_letters_only, countries))
+print(six_letters_countries)
+
+#Use filter to filter out countries starting with an 'E'
+def countries_wiht_E(pais):
+    return "e" in pais[:1].lower()
+pais_wiht_E = list(filter(countries_wiht_E, countries))
+print(pais_wiht_E)
+
+#Chain two or more list iterators (eg. arr.map(callback).filter(callback).reduce(callback))
+from functools import reduce
+
+def longitud_nombre(nombre):
+    return len(nombre)
+tota_letras_largo = reduce(lambda acc, largo: acc + largo, filter(lambda largo: largo > 6, map(longitud_nombre, names)), 0,) 
+print(tota_letras_largo)
+
+def a_mayuscula(pais):
+    return pais.upper()
+seleccionados = reduce(lambda acc, pais: f"{acc}/{pais}" if acc else pais,
+    filter(
+        lambda pais: pais.startswith(('E','F')), map(a_mayuscula, countries)
+        ),'',
+    )
+print(seleccionados)
+
+#Declare a function called get_string_lists which takes a list as a parameter and then returns a list containing only string items.
+def get_string_lists(lista):
+    return list(filter(lambda pepe: isinstance(pepe, str),lista))
+
+
+#Use reduce to sum all the numbers in the numbers list.
+from functools import reduce
+def sum_numbers(all):
+    return reduce(lambda sum, x: sum + x, all ,0)
+print(sum_numbers(numbers))
+
+#Use reduce to concatenate all the countries and to produce this sentence: Estonia, Finland, Sweden, Denmark, Norway, and Iceland are north European countries
+from functools import reduce
+
+def concatenate_all(countries_norte):
+    return reduce(
+        lambda acc, item: (
+            f"{acc}{item[1]}, and are north european countries "
+            if item[0] == len(countries_norte) - 2
+            else f"{acc}{item[1]}, "
+        ),
+        enumerate(countries_norte),
+        "",
+    )
+print(concatenate_all(countries)) 
+
