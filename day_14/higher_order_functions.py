@@ -172,4 +172,50 @@ print(get_first_ten_countries(countries))
 def get_last_ten_countries(pepe):
     return pepe[-10:]
 print(get_last_ten_countries(countries))
+#from countries_data.py
+
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from data.countries_data import countries_data
+
+#Sort countries by name, by capital, by population
+def ordenar_por_nombre(countries):
+    return sorted(countries, key=lambda c: c["name"])
+
+def ordenar_por_capital(countries):
+    return sorted(countries, key=lambda c: c["capital"])
+
+def ordenar_por_poblacion(countries):
+    return sorted(countries, key=lambda c: c["population"], reverse=True)
+
+for pais in ordenar_por_poblacion(countries_data)[:3]:
+    print(pais["name"], pais["population"])
+
+    
+#Sort out the ten most spoken languages by location.
+
+from collections import Counter
+def most_spoken_languages(countries, top=10):
+    counts = Counter()
+    for country in countries:
+        languages = country.get("languages", [])
+        if isinstance(languages, list):
+            counts.update(languages)
+
+    return counts.most_common(top)
+print(most_spoken_languages(countries_data))
+
+#Sort out the ten most populated countries.
+def most_populated_countries(countries, top=10):
+    ordered = sorted(
+        countries, key= lambda country: country.get("population", 0), reverse=True,
+    )
+    top_countries = ordered[:top]
+    return[
+        {"country": c.get("name"), "population": c.get("population", 0)}
+        for c in top_countries
+    ]
+print(most_populated_countries(countries_data))
 
