@@ -149,3 +149,27 @@ def categorize_countries(common):
         country for country in countries if common.lower() in country.lower()
     ]
 print(categorize_countries("land"))
+
+
+#Create a function returning a dictionary, where keys stand for starting letters of countries and values are the number of country names starting with that letter.
+def letters_names(pepe):
+    resultado = {}
+    for pais in pepe:
+        letra = pais[0].upper()
+        if letra in resultado:
+            resultado[letra] += 1
+        else:
+            resultado[letra] = 1
+    return resultado
+print(letters_names(countries))
+
+#Declare a get_first_ten_countries function - it returns a list of first ten countries from the countries.js list in the data folder.
+def get_first_ten_countries(pepe):
+    return pepe[:10]
+print(get_first_ten_countries(countries))
+
+#Declare a get_last_ten_countries function that returns the last ten countries in the countries list.
+def get_last_ten_countries(pepe):
+    return pepe[-10:]
+print(get_last_ten_countries(countries))
+
